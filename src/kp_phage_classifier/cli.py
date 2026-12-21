@@ -9,6 +9,7 @@ from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 from . import __version__
 from .database import install_database
+from .subgroups import manuscript_subgroups
 from .core import ALIGN_COLS,reciprocal_matches,rank_groups,classify_ranked,assign_families,single_copy_order,order_score
 
 from .config import DEFAULT_DB, DEFAULT_MMSEQS, DEFAULT_CALLER
@@ -67,6 +68,7 @@ def build_reference(a):
     genomes['canonical_dna_sha256']=genomes.accessions.map(hashes)
     if genomes.canonical_dna_sha256.isna().any():raise ValueError('Reference DNA headers do not match accession manifest.')
     db.mkdir(parents=True);(db/'mmseqs').mkdir()
+    genomes,scheme=manuscript_subgroups(genomes)
     table(genomes,db/'genomes.tsv');table(proteins,db/'proteins.tsv')
     shutil.copyfile(src/'all_predicted_proteins.faa',db/'proteins.faa')
     reps=set(proteins.representative)
@@ -74,7 +76,7 @@ def build_reference(a):
     mmseqs=require_program(a.mmseqs)
     run_command([mmseqs,'createdb',db/'proteins.faa',db/'mmseqs/reference','--dbtype','1'],db/'build.log')
     files={str(p.relative_to(project)):digest(p) for p in inputs}
-    manifest=dict(schema_version=1,tool_version=__version__,created_utc=datetime.now(timezone.utc).isoformat(),
+    manifest=dict(schema_version=1,subgroup_scheme='manuscript' if scheme.startswith('manuscript') else scheme,tool_version=__version__,created_utc=datetime.now(timezone.utc).isoformat(),
         reference_genomes=len(genomes),reference_proteins=len(proteins),W_groups=genomes.W_group.nunique(),subgroups=genomes.subgroup.nunique(),
         mmseqs_version=subprocess.check_output([mmseqs,'version'],text=True).strip(),source_project=str(project),source_hashes=files,
         files={n:digest(db/n) for n in ['genomes.tsv','proteins.tsv','proteins.faa','family_representatives.faa']})
@@ -167,6 +169,7 @@ def classify(a):
     for name,h in meta['files'].items():
         if digest(db/name)!=h:raise ValueError(f'Reference file changed: {name}. Rebuild a separate reference library.')
     refs=load(db/'genomes.tsv');rp=load(db/'proteins.tsv').set_index('gene_id',drop=False)
+    refs,scheme=manuscript_subgroups(refs)
     excludes=set()
     for x in a.exclude_reference:
         selected=refs[(refs.genome_id==x)|refs.accessions.map(lambda y:x in y.split('|'))]
@@ -254,18 +257,19 @@ def classify(a):
     table(pd.concat(rank_rows,ignore_index=True),out/'group_and_subgroup_rankings.tsv')
     table(pd.concat(family_frames,ignore_index=True),out/'query_family_assignments.tsv')
     table(pd.DataFrame(order_rows,columns=['query_genome_id','query_name','reference_genome_id','reference_accessions','W_group','subgroup','reference_primary_eligible','shared_families','query_anchor_fraction','reference_anchor_fraction','order_similarity','assessable','wgrr']),out/'gene_order_comparisons.tsv')
-    commands=dict(tool_version=__version__,reference_manifest_sha256=digest(db/'reference.json'),reference_library=str(db),
+    commands=dict(tool_version=__version__,reference_release=meta.get('reference_release'),reference_manifest_sha256=digest(db/'reference.json'),reference_library=str(db),
         input_sha256=digest(a.genomes or a.proteins),genes_sha256=digest(a.genes) if a.genes else None,
         input_mode='DNA_with_Pyrodigal_gv_gene_calling' if a.genomes else 'precalled_proteins_and_coordinates',
         mmseqs_version=subprocess.check_output([mmseqs,'version'],text=True).strip(),excluded_reference_ids=sorted(excludes),
         parameters=dict(identity=.35,coverage_both=.50,evalue=1e-4,family_identity=.50,family_coverage_both=.80,family_evalue=1e-5,
             family_bits_margin=a.family_bits_margin,minimum_order_anchors=10,minimum_order_anchor_fraction=.50,exact_order_score=1.0,
-            group_score='maximum_reference_wGRR',reference_subgroups='existing_wGRR_heatmap_labels',gene_order='shared_single_copy_non_MTase_families',threads=a.threads),
+            group_score='maximum_reference_wGRR',reference_subgroups=scheme,gene_order='shared_single_copy_non_MTase_families',threads=a.threads),
         created_utc=datetime.now(timezone.utc).isoformat())
     write_json(out/'run_manifest.json',commands)
     lines=['Kp phage reference-relative classification','',f'Reference library: {meta["reference_genomes"]} genomes; {len(refs)} searched after exclusions.',
+        'Subgroup IDs: '+('manuscript (W001 translated from v1.0.0)' if scheme=='manuscript_from_v1.0.0' else scheme),
         'W/subgroup assignments are candidates. Exact shared-family order does not imply identical genomes.',
-        'No reference labels or new subgroup IDs are created. Family matching is sequence-based; known MTase families are excluded from order only.','']
+        'No new subgroups are created. Family matching is sequence-based; known MTase families are excluded from order only.','']
     for r in summaries:
         lines.extend([r['query_name'],f'  W group: {r["candidate_W_group"] or "unresolved"} ({r["W_evidence"]})',
             f'  Best reference: {r["best_reference"] or "no match"}; wGRR {r["wgrr"]:.4f}',

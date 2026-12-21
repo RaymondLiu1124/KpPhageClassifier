@@ -2,6 +2,8 @@
 
 [Back to overview](../README.md)
 
+**Historical labels.** The W001-S05 result for LN866626.1 below corresponds to W001-S01 in version 0.1.3. The wGRR score is unchanged.
+
 Local checks were performed on **18 November 2026**, using **Linux and Python 3.13**.
 
 ## Software and installation

@@ -10,5 +10,14 @@
     "download_url": "https://ndownloader.figshare.com/files/71592775",
     "figshare_item": "10.6084/m9.figshare.35048395.v2",
     "figshare_file_id": 71592775
+  },
+  "1.0.1": {
+    "filename": "kp_phage_reference_v1.0.1.tar.gz",
+    "package_root": "kp_phage_reference_v1.0.1",
+    "sha256": "1735f428343386649f181bac6cdcdd601d4376ca3e73298107caab922bd555f3",
+    "archive_bytes": 48026786,
+    "expanded_bytes": 105916130,
+    "reference_genomes": 1687,
+    "reference_proteins": 173570
   }
 }

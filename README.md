@@ -7,7 +7,7 @@ the classifier compares its proteins with the reference proteins using weighted 
 repertoire relatedness (**wGRR**). It ranks each W group by its best-scoring reference
 and reports a candidate assignment when the protein matches support it.
 
-**Version 0.1.2** · **Python 3.10+** · [Documentation](docs/USAGE.md) · [Release notes](docs/CHANGELOG.md)
+**Version 0.1.3** · **Python 3.10+** · [Documentation](docs/USAGE.md) · [Release notes](docs/CHANGELOG.md)
 
 [Open the W-group explorer](https://raymondliu1124.github.io/KpPhageClassifier/) to browse
 the 1,687 reference genomes. Search by phage name or accession to find its W group,
@@ -15,7 +15,7 @@ view its whole-proteome similarities and inspect the group's representative gene
 
 | Command | Function |
 | --- | --- |
-| `classify` | Report a candidate W group, best reference, wGRR and assignment evidence |
+| `classify` | Report a candidate W group and subgroup, best reference, wGRR and assignment evidence |
 | `install-db` | Download and verify the versioned reference library from Figshare |
 | `doctor` | Check the reference library, MMseqs2 and optional gene-calling dependencies |
 | `build-reference` | Build a new library from the original analysis project; for reference maintainers |
@@ -51,6 +51,11 @@ MMseqs2 is still required, while the gene caller is optional. See the
 
 ## Reference library
 
+KpPhageClassifier 0.1.3 reports the manuscript subgroup IDs used in Figure 3B,
+Table S1 and the explorer. It translates the original v1.0.0 W001 labels when
+loading the library. The 389 W001 genomes retain their original memberships.
+See the [W001 ID conversion table](docs/USAGE.md#w001-subgroup-ids) before combining archived and current results.
+
 Install the library once, then check the environment:
 
 ```bash
@@ -83,7 +88,7 @@ kp-phage classify --genomes examples/phage_plasmids/phage_plasmids.fna --out exa
 python examples/phage_plasmids/check_results.py example_results/assignments.tsv
 ```
 
-The FASTA contains one record for each phage–plasmid. With classifier 0.1.2,
+The FASTA contains one record for each phage–plasmid. With classifier 0.1.3,
 reference library 1.0.0 and default thresholds, the expected results are:
 
 | Query | Accession | W group | Candidate subgroup | Best reference | wGRR |

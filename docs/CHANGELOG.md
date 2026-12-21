@@ -2,6 +2,13 @@
 
 [Back to overview](../README.md)
 
+## 0.1.3
+
+KpPhageClassifier 0.1.3 reports the manuscript subgroup IDs used in Figure 3B,
+Table S1 and the explorer. It translates the original v1.0.0 W001 labels when
+loading the library. The 389 W001 genomes retain their original memberships.
+[Conversion table](USAGE.md#w001-subgroup-ids)
+
 ## 0.1.2 — GitHub release preparation
 
 - Added installable Python packaging, the `kp-phage` console command, optional DNA prediction dependencies, a conda environment and a GitHub test workflow.

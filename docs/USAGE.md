@@ -11,6 +11,36 @@ the reference collection or automatically create new subgroups. Group labels are
 local research labels, not taxonomic or host predictions. See the [methods and interpretation guide](METHODS.md)
 for thresholds, confidence rules and the limits of gene-order comparisons.
 
+## W001 subgroup IDs
+
+KpPhageClassifier 0.1.3 reports the manuscript subgroup IDs used in Figure 3B,
+Table S1 and the explorer. It translates the original v1.0.0 W001 labels when
+loading the library. The 389 W001 genomes retain their original memberships.
+
+| Manuscript ID | Reference v1.0.0 ID | Reference genomes |
+| --- | --- | ---: |
+| W001-S01 | W001-S05 | 326 |
+| W001-S02 | W001-S04 | 7 |
+| W001-S03 | W001-S02 | 44 |
+| W001-S04 | W001-S03 | 2 |
+| W001-S05 | W001-S01 | 10 |
+
+For archived classifier 0.1.2 output with reference v1.0.0, convert the middle
+column to the first column once. For the protein family catalogue v1.1, use
+`display_subgroup`. In catalogue v1.2, use `subgroup`. The former ID is retained
+as `legacy_subgroup_v1_0_0`. Use genome IDs or accessions to verify a join.
+
+Classifier 0.1.3 checks the full W001 membership before removing held-out
+references. It leaves custom libraries with an unrecognised mapping unchanged.
+The run manifest records `parameters.reference_subgroups` as
+`manuscript_from_v1.0.0`, `manuscript` or `as_supplied`. Never translate
+the first two output types again. All other W groups retain their IDs.
+
+The default download remains the published v1.0.0 archive. For a local copy
+of the relabelled archive, use
+`kp-phage install-db --reference-version 1.0.1 --archive kp_phage_reference_v1.0.1.tar.gz --db references/v1.0.1`.
+Both versions give the same subgroup labels in classifier 0.1.3.
+
 ## Installation
 
 Download or clone this repository, then enter its top-level directory.
