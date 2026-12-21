@@ -56,17 +56,21 @@ Table S1 and the explorer. It translates the original v1.0.0 W001 labels when
 loading the library. The 389 W001 genomes retain their original memberships.
 See the [W001 ID conversion table](docs/USAGE.md#w001-subgroup-ids) before combining archived and current results.
 
-Install the library once, then check the environment:
+For new installations, use the explicit version and DOI below. Running
+`kp-phage install-db` without options in 0.1.3 downloads the original
+[v1.0.0 library](https://doi.org/10.6084/m9.figshare.35048395.v2).
+Existing users can keep that library. Both versions produce the same subgroup IDs.
 
 ```bash
-kp-phage install-db
+kp-phage install-db --reference-version 1.0.1 --figshare 10.6084/m9.figshare.35048395.v3
 kp-phage doctor --require-gene-calling
 ```
 
-The [reference library v1.0.0](https://doi.org/10.6084/m9.figshare.35048395.v2)
+The [reference library v1.0.1](https://doi.org/10.6084/m9.figshare.35048395.v3)
 contains **173,570 predicted proteins from 1,687 reference genomes across 30 W groups**.
 It provides reference protein sequences, family memberships, gene coordinates and
-W-group assignments. The reference library is distributed through Figshare.
+W-group assignments. The [protein family catalogue v1.2](https://doi.org/10.6084/m9.figshare.35099467.v3)
+uses these same subgroup IDs in the `subgroup` column of `gene_members.tsv`.
 
 The download is approximately **48 MB** and expands to approximately **106 MB**.
 The installer checks the archive and file checksums and preserves existing
@@ -74,7 +78,7 @@ libraries. No Figshare account is required.
 
 The default location is `~/.cache/kpphageclassifier/reference_db`, or under
 `$XDG_CACHE_HOME` when set. To choose another location, use
-`kp-phage install-db --db /path/to/reference_db`, then pass the same `--db` to
+`kp-phage install-db --reference-version 1.0.1 --figshare 10.6084/m9.figshare.35048395.v3 --db /path/to/reference_db`, then pass the same `--db` to
 `classify` and `doctor`. Offline archive installation is also supported; see the
 [usage guide](docs/USAGE.md).
 
@@ -89,7 +93,7 @@ python examples/phage_plasmids/check_results.py example_results/assignments.tsv
 ```
 
 The FASTA contains one record for each phage–plasmid. With classifier 0.1.3,
-reference library 1.0.0 and default thresholds, the expected results are:
+reference library 1.0.0 or 1.0.1 and default thresholds, the expected results are:
 
 | Query | Accession | W group | Candidate subgroup | Best reference | wGRR |
 | --- | --- | --- | --- | --- | ---: |
@@ -168,14 +172,12 @@ Use `kp-phage classify --help`, `kp-phage install-db --help`, or
 
 ## Citation
 
-When reporting results, cite the
-[reference library](https://doi.org/10.6084/m9.figshare.35048395.v2) using its
-Figshare citation and record the software version, library version, MMseqs2 and
+Cite the library version used in your analysis ([v1.0.1](https://doi.org/10.6084/m9.figshare.35048395.v3) or [v1.0.0](https://doi.org/10.6084/m9.figshare.35048395.v2)). Record the software version, library version, MMseqs2 and
 gene-caller versions, and any changed parameters.
 
 ## License
 
 KpPhageClassifier software and documentation are available under the
 [MIT License](LICENSE). The reference library is released separately under
-[CC BY 4.0 on Figshare](https://doi.org/10.6084/m9.figshare.35048395.v2).
+[CC BY 4.0 on Figshare](https://doi.org/10.6084/m9.figshare.35048395.v3).
 Dependencies retain their own licenses.

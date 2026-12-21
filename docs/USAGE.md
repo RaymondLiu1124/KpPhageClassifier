@@ -27,7 +27,7 @@ loading the library. The 389 W001 genomes retain their original memberships.
 
 For archived classifier 0.1.2 output with reference v1.0.0, convert the middle
 column to the first column once. For the protein family catalogue v1.1, use
-`display_subgroup`. In catalogue v1.2, use `subgroup`. The former ID is retained
+`display_subgroup`. In [catalogue v1.2](https://doi.org/10.6084/m9.figshare.35099467.v3), use `subgroup`. The former ID is retained
 as `legacy_subgroup_v1_0_0`. Use genome IDs or accessions to verify a join.
 
 Classifier 0.1.3 checks the full W001 membership before removing held-out
@@ -36,7 +36,7 @@ The run manifest records `parameters.reference_subgroups` as
 `manuscript_from_v1.0.0`, `manuscript` or `as_supplied`. Never translate
 the first two output types again. All other W groups retain their IDs.
 
-The default download remains the published v1.0.0 archive. For a local copy
+Without options, version 0.1.3 downloads [reference v1.0.0](https://doi.org/10.6084/m9.figshare.35048395.v2). For a local copy
 of the relabelled archive, use
 `kp-phage install-db --reference-version 1.0.1 --archive kp_phage_reference_v1.0.1.tar.gz --db references/v1.0.1`.
 Both versions give the same subgroup labels in classifier 0.1.3.
@@ -82,7 +82,7 @@ The installed kp-phage command uses the environment into which pip installed it.
 ## Install the reference library
 
 ```bash
-kp-phage install-db
+kp-phage install-db --reference-version 1.0.1 --figshare 10.6084/m9.figshare.35048395.v3
 kp-phage doctor --require-gene-calling
 ```
 
@@ -91,19 +91,18 @@ The default database directory is `~/.cache/kpphageclassifier/reference_db`, or
 Use `KP_PHAGE_DB` or `--db` to select a different directory:
 
 ```bash
-kp-phage install-db --db references/kp_phage_v1.0.0
-kp-phage doctor --db references/kp_phage_v1.0.0 --require-gene-calling
+kp-phage install-db --reference-version 1.0.1 --figshare 10.6084/m9.figshare.35048395.v3 --db references/kp_phage_v1.0.1
+kp-phage doctor --db references/kp_phage_v1.0.1 --require-gene-calling
 ```
 
-The [reference library](https://doi.org/10.6084/m9.figshare.35048395.v2) is released
+The [reference library](https://doi.org/10.6084/m9.figshare.35048395.v3) is released
 separately on Figshare.
 
-Library version 1.0.0 contains 1,687 unique reference genomes represented by
+Library version 1.0.1 contains 1,687 unique reference genomes represented by
 173,570 proteins, genome/family metadata, 30 W groups and 125 existing wGRR
 subgroup labels. Whole-genome DNA is not included in this library. The 106
 separately downloaded literature phage-plasmids and chromosomal proviruses are
-not reference members. Figshare item version 2 and library version 1.0.0 refer
-to different versioning schemes.
+not reference members. Figshare item version 3 contains library version 1.0.1.
 
 The installer downloads approximately 48 MB, checks the pinned SHA256, validates
 all packaged files, and installs approximately 106 MB. Allow at least 160 MB plus
@@ -115,7 +114,7 @@ No Figshare account or token is required.
 To install an archive downloaded separately:
 
 ```bash
-kp-phage install-db --archive /path/to/kp_phage_reference_v1.0.0.tar.gz
+kp-phage install-db --reference-version 1.0.1 --archive /path/to/kp_phage_reference_v1.0.1.tar.gz
 ```
 
 Other supported source options are `--figshare` (public item ID, article link or
@@ -133,7 +132,7 @@ sha256sum -c INSTALLED_SHA256SUMS.txt
 kp-phage classify --genomes new_phage.fasta --out new_results --threads 8
 ```
 
-Add `--db references/kp_phage_v1.0.0` if you chose a custom database directory.
+Add `--db references/kp_phage_v1.0.1` if you chose a custom database directory.
 A classification run does not need network access. Use a NEW output directory;
 existing outputs are never overwritten. MMseqs2 may require several GB of RAM
 and temporary disk space; `--memory-limit` defaults to 8G for its split-memory
@@ -230,7 +229,7 @@ engineering checks, not independent biological validation of all thresholds.
 ## License and citation
 
 The software is released under the [MIT License](../LICENSE). Dependencies retain
-their own licenses. The [reference library on Figshare](https://doi.org/10.6084/m9.figshare.35048395.v2)
+their own licenses. The [reference library on Figshare](https://doi.org/10.6084/m9.figshare.35048395.v3)
 is labelled **CC BY 4.0**. The software license does not relicense reference data.
 
 When reporting results, record the software version, reference DOI/version,
